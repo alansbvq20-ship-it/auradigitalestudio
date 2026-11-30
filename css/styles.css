@@ -241,8 +241,8 @@ body.has-wa .fbottom{padding-bottom:calc(1.5rem + 64px)}
 
 /* WhatsApp flotante */
 .wa-wrap{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
-.wa{width:56px;height:56px;border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--on-accent);box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 4px rgba(30,144,255,.14);transition:transform .2s,background .2s}
-.wa:hover{background:var(--btn-hover);box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 4px rgba(30,144,255,.3),0 0 22px rgba(30,144,255,.5);transform:translateY(-2px)}
+.wa{width:56px;height:56px;border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 4px rgba(30,144,255,.14);transition:transform .2s,background .2s}
+.wa:hover{background:#1ebe5b;box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 4px rgba(30,144,255,.3),0 0 22px rgba(30,144,255,.5);transform:translateY(-2px)}
 .wa svg{width:28px;height:28px;fill:currentColor}
 @media (max-width:520px){.wa{width:50px;height:50px}.wa svg{width:25px;height:25px}}
 
