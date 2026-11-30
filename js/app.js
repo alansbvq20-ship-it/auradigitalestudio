@@ -12,7 +12,6 @@
      imagen:   ruta a una captura (.webp o .jpg) dentro de img/proyectos/ + alt: su descripción
      capturas: alternativa a imagen/alt, varias: [{ src: "...", alt: "...", w, h }, ...] (lightbox con flechas)
      marcoPropio: true si las capturas ya traen marco de celular (no se les agrega otro)
-     visibles: cuántas capturas se ven en la tarjeta (el lightbox muestra todas)
      desafio / solucion: una frase cada uno
      link:     URL del proyecto o caso (opcional)
 */
@@ -58,11 +57,37 @@ const PROYECTOS = [
     ]
   },
   {
+    cliente: "Atelier Dulce — Costos y cotizaciones",
+    tipo: "App a medida",
+    dispositivo: "mobile",
+    desafio: "Saber cuánto cuesta realmente cada receta y cotizar sin errores, con precios de insumos que cambian todo el tiempo.",
+    solucion: "App que calcula el costo de cada receta a partir de los insumos y lo actualiza solo cuando cambia un precio, con cotizador, plan de producción diario y stock con historial de movimientos.",
+    capturas: [
+      { src: "img/proyectos/atelier-dulce-inicio.jpg", w: 720, h: 1321, alt: "App de Atelier Dulce en el celular: inicio con cantidad de insumos, recetas y cotizaciones, y últimas cotizaciones" },
+      { src: "img/proyectos/atelier-dulce-insumos.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: listado de insumos con sus precios" },
+      { src: "img/proyectos/atelier-dulce-recetas.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: recetas con su costo calculado" },
+      { src: "img/proyectos/atelier-dulce-produccion.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: plan de producción diario" },
+      { src: "img/proyectos/atelier-dulce-stock.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: stock con historial de movimientos" }
+    ]
+  },
+  {
+    cliente: "Le Bloc — Liquidación de sueldos",
+    tipo: "App a medida",
+    dispositivo: "mobile",
+    desafio: "Liquidar sueldos todos los meses sin planillas ni errores de cálculo.",
+    solucion: "App que calcula sueldos con descuentos de ley, genera recibos en PDF, exporta a Excel y gestiona aguinaldo y vacaciones.",
+    capturas: [
+      { src: "img/proyectos/lebloc-sueldos-liquidacion.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: liquidación mensual" },
+      { src: "img/proyectos/lebloc-sueldos-recibos.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: recibos de sueldo" },
+      { src: "img/proyectos/lebloc-sueldos-mas.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: más opciones, aguinaldo y vacaciones" },
+      { src: "img/proyectos/lebloc-sueldos-empleados.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: listado de empleados" }
+    ]
+  },
+  {
     cliente: "SICO Technologies — Sistema Integral de Coordinación Operativa",
     tipo: "App a medida",
     dispositivo: "mobile",
     marcoPropio: true, /* las capturas ya traen marco de celular y fondo transparente: no se les agrega otro */
-    visibles: 3,       /* en la tarjeta se ven las 3 primeras; el lightbox suma el resto */
     desafio: "Coordinar en segundos la respuesta de los bomberos ante una emergencia: quién va, a dónde y cuánto tarda.",
     solucion: "App de despacho con interfaz para el bombero y panel para el operador: geolocalización de cada bombero en tiempo real, seguimiento de las unidades en camino, respuesta inmediata a la convocatoria, tiempo estimado de llegada, estado de la intervención y avisos segmentados por destacamento.",
     capturas: [
@@ -216,23 +241,26 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     waList.closest("li").hidden = false;
   }
   const safeUrl = u => u && !/^\s*(javascript|data|vbscript):/i.test(u);
-  /* ---------- Lightbox de capturas: abre en grande, flechas, Escape y clic afuera cierran ---------- */
+  /* ---------- Lightbox: galería completa del proyecto + ficha (desafío y solución). Flechas, Escape y clic afuera cierran ---------- */
   const lightbox = (function () {
-    let box, img, cap, count, prev, next, closeBtn, items = [], i = 0, opener = null;
+    let box, scroll, inner, fig, img, cap, count, prev, next, closeBtn, info, items = [], i = 0, opener = null;
     function build() {
       box = el("div", "lb"); box.hidden = true;
-      box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Captura ampliada");
-      const fig = el("figure", "lb-fig");
+      box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Detalle del proyecto");
+      scroll = el("div", "lb-scroll"); inner = el("div", "lb-inner");
+      fig = el("figure", "lb-fig");
       img = el("img"); cap = el("figcaption", "lb-cap");
       fig.appendChild(img); fig.appendChild(cap);
+      info = el("div", "lb-info");
+      inner.append(fig, info); scroll.appendChild(inner);
       const mk = (cls, label, svg) => { const b = el("button", cls); b.type = "button"; b.setAttribute("aria-label", label); b.innerHTML = svg; return b; };
       closeBtn = mk("lb-btn lb-close", "Cerrar", '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>');
       prev = mk("lb-btn lb-prev", "Captura anterior", '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>');
       next = mk("lb-btn lb-next", "Captura siguiente", '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>');
       count = el("span", "lb-count");
-      box.append(fig, closeBtn, prev, next, count);
+      box.append(scroll, closeBtn, prev, next, count);
       document.body.appendChild(box);
-      box.addEventListener("click", e => { if (e.target === box || e.target.classList.contains("lb-fig")) close(); });
+      scroll.addEventListener("click", e => { if (e.target === scroll || e.target === inner || e.target === fig) close(); });
       closeBtn.addEventListener("click", close);
       prev.addEventListener("click", () => go(-1));
       next.addEventListener("click", () => go(1));
@@ -242,13 +270,34 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
         else if (e.key === "ArrowLeft" && items.length > 1) go(-1);
         else if (e.key === "ArrowRight" && items.length > 1) go(1);
         else if (e.key === "Tab") { /* el foco queda dentro del diálogo */
-          const f = [closeBtn, prev, next].filter(b => !b.hidden);
+          const f = [closeBtn, prev, next, info.querySelector("a")].filter(b => b && !b.hidden);
           const first = f[0], last = f[f.length - 1];
           if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
           else if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
         }
       });
+    }
+    function fill(p) {
+      info.textContent = "";
+      inner.classList.toggle("has-info", !!p);
+      info.hidden = !p;
+      if (!p) return;
+      info.appendChild(el("span", "tag", p.tipo || SERV[p.servicio] || p.servicio || ""));
+      info.appendChild(el("h3", "", p.cliente || ""));
+      const dl = el("dl");
+      [["Desafío", p.desafio], ["Solución", p.solucion || p.resultado]].forEach(r => {
+        if (!r[1]) return;
+        const d = el("div"); d.appendChild(el("dt", "", r[0])); d.appendChild(el("dd", "", r[1])); dl.appendChild(d);
+      });
+      info.appendChild(dl);
+      if (safeUrl(p.link)) {
+        const a = el("a", "link", "Ver proyecto");
+        a.href = p.link;
+        if (/^https?:/i.test(p.link)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        a.setAttribute("aria-label", "Ver proyecto de " + (p.cliente || ""));
+        info.appendChild(a);
+      }
     }
     function show() {
       const it = items[i];
@@ -259,10 +308,12 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
       count.textContent = (i + 1) + " / " + items.length;
     }
     function go(d) { i = (i + d + items.length) % items.length; show(); }
-    function open(list, idx, from) {
+    function open(list, idx, from, proyecto) {
       if (!box) build();
       items = list; i = idx; opener = from || null;
-      show(); box.hidden = false;
+      box.setAttribute("aria-label", proyecto && proyecto.cliente ? "Detalle: " + proyecto.cliente : "Captura ampliada");
+      fill(proyecto);
+      show(); box.hidden = false; scroll.scrollTop = 0;
       document.documentElement.classList.add("lb-open");
       closeBtn.focus();
     }
@@ -274,54 +325,88 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     return { open };
   })();
 
-  /* ---------- Proyectos (se oculta si PROYECTOS está vacío) ---------- */
+  /* ---------- Proyectos: carrusel horizontal (se oculta si PROYECTOS está vacío) ---------- */
   const projSection = $("proyectos");
   if (projSection && Array.isArray(PROYECTOS) && PROYECTOS.length) {
-    const grid = $("proj-grid");
-    const lupa = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>';
-    PROYECTOS.forEach((p, pi) => {
-      const card = el("article", "case reveal" + (PROYECTOS.length % 2 && pi === PROYECTOS.length - 1 ? " wide" : ""));
+    const track = $("proj-grid"), prevBtn = $("proj-prev"), nextBtn = $("proj-next"), dotsBox = $("proj-dots"), carousel = $("proj-carousel");
+    PROYECTOS.forEach(p => {
+      const card = el("article", "case");
       const shots = (p.capturas && p.capturas.length ? p.capturas : (p.imagen ? [{ src: p.imagen, alt: p.alt }] : [])).filter(s => s && s.src);
       if (shots.length) {
         const mobile = p.dispositivo === "mobile";
-        const media = el("div", "media " + (mobile ? "is-mobile" : "is-desktop"));
-        shots.slice(0, p.visibles || shots.length).forEach((s, n) => {
-          const btn = el("button", "shot"); btn.type = "button";
-          btn.setAttribute("aria-label", "Ver captura ampliada: " + (s.alt || p.cliente || ""));
-          const frame = el("div", mobile ? "phone" + (p.marcoPropio ? " bare" : "") : "win");
-          if (!mobile) { const bar = el("div", "bar"); bar.setAttribute("aria-hidden", "true"); bar.append(el("i"), el("i"), el("i")); frame.appendChild(bar); }
-          const img = el("img"); img.src = s.src; img.alt = s.alt || "";
-          if (s.w && s.h) { img.width = s.w; img.height = s.h; } else if (mobile) { img.width = 800; img.height = 1739; } else { img.width = 1600; img.height = 1000; }
-          img.loading = "lazy"; img.decoding = "async";
-          frame.appendChild(img); btn.appendChild(frame);
-          const z = el("span", "zoom"); z.setAttribute("aria-hidden", "true"); z.innerHTML = lupa + "<b>Ver captura</b>"; btn.appendChild(z);
-          btn.addEventListener("click", () => lightbox.open(shots, n, btn));
-          media.appendChild(btn);
-        });
+        const media = el("div", "media " + (mobile ? "is-mobile" : "is-desktop") + (mobile && p.marcoPropio ? " bare" : ""));
+        const s = shots[0];
+        const img = el("img"); img.src = s.src; img.alt = ""; /* decorativa: el botón de la tarjeta ya nombra el proyecto */
+        if (s.w && s.h) { img.width = s.w; img.height = s.h; } else if (mobile) { img.width = 800; img.height = 1739; } else { img.width = 1600; img.height = 1000; }
+        img.loading = "lazy"; img.decoding = "async";
+        media.appendChild(img);
         if (shots.length > 1) { const m = el("span", "more", shots.length + " capturas"); m.setAttribute("aria-hidden", "true"); media.appendChild(m); }
         card.appendChild(media);
       }
       const body = el("div", "body");
       body.appendChild(el("span", "tag", p.tipo || SERV[p.servicio] || p.servicio || ""));
-      body.appendChild(el("h3", "", p.cliente || ""));
-      const dl = el("dl");
-      [["Desafío", p.desafio], ["Solución", p.solucion || p.resultado]].forEach(r => {
-        if (!r[1]) return;
-        const d = el("div"); d.appendChild(el("dt", "", r[0])); d.appendChild(el("dd", "", r[1])); dl.appendChild(d);
-      });
-      body.appendChild(dl);
-      if (safeUrl(p.link)) {
-        const a = el("a", "link", "Ver proyecto");
-        a.href = p.link;
-        if (/^https?:/i.test(p.link)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-        a.setAttribute("aria-label", "Ver proyecto de " + (p.cliente || ""));
-        body.appendChild(a);
-      }
+      const h = el("h3");
+      const open = el("button", "case-open", p.cliente || ""); open.type = "button";
+      open.setAttribute("aria-haspopup", "dialog");
+      open.setAttribute("aria-label", "Ver detalle de " + (p.cliente || "el proyecto"));
+      open.addEventListener("click", () => lightbox.open(shots, 0, open, p));
+      h.appendChild(open); body.appendChild(h);
+      if (p.desafio) body.appendChild(el("p", "desc", p.desafio));
       card.appendChild(body);
-      grid.appendChild(card);
+      track.appendChild(card);
+    });
+
+    const cards = Array.from(track.children);
+    const scrollBehavior = () => (reduceMotion() ? "auto" : "smooth");
+    const stepPx = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const perView = () => { const gap = cards.length > 1 ? stepPx() - cards[0].offsetWidth : 0; return Math.max(1, Math.floor((track.clientWidth + gap + 3) / Math.max(1, stepPx()))); };
+    const stops = () => Math.max(1, cards.length - perView() + 1);
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    let dots = [];
+    function buildDots() {
+      const n = stops();
+      if (dots.length === n) return;
+      dotsBox.textContent = ""; dots = [];
+      for (let k = 0; k < n; k++) {
+        const d = el("button", "car-dot"); d.type = "button";
+        d.setAttribute("aria-label", "Ir a la posición " + (k + 1) + " de " + n);
+        d.addEventListener("click", () => track.scrollTo({ left: k * stepPx(), behavior: scrollBehavior() }));
+        dotsBox.appendChild(d); dots.push(d);
+      }
+      dotsBox.hidden = n < 2;
+    }
+    function sync() {
+      buildDots();
+      const x = track.scrollLeft, max = maxScroll();
+      const atStart = x <= 3, atEnd = x >= max - 3;
+      const toggle = (btn, off, other) => {
+        if (btn.disabled === off) return;
+        if (off && document.activeElement === btn) other.focus();
+        btn.disabled = off;
+      };
+      toggle(prevBtn, atStart, nextBtn); toggle(nextBtn, atEnd, prevBtn);
+      const idx = atEnd ? dots.length - 1 : Math.min(dots.length - 1, Math.round(x / stepPx()));
+      dots.forEach((d, k) => { if (k === idx) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    }
+    track.addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    prevBtn.addEventListener("click", () => track.scrollBy({ left: -stepPx(), behavior: scrollBehavior() }));
+    nextBtn.addEventListener("click", () => track.scrollBy({ left: stepPx(), behavior: scrollBehavior() }));
+    /* Teclado: flechas izquierda/derecha pasan de tarjeta en tarjeta (Tab también recorre cada una) */
+    carousel.addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const dir = e.key === "ArrowRight" ? 1 : -1;
+      const cur = cards.findIndex(c => c.contains(document.activeElement));
+      if (cur >= 0) {
+        const t = cards[cur + dir];
+        if (t) { e.preventDefault(); t.querySelector("button").focus(); }
+      } else if (document.activeElement && document.activeElement.classList.contains("car-dot")) {
+        e.preventDefault(); track.scrollBy({ left: dir * stepPx(), behavior: scrollBehavior() });
+      }
     });
     projSection.hidden = false;
     document.querySelectorAll("[data-proj-link]").forEach(n => { n.hidden = false; });
+    sync();
   }
 
   /* ---------- Paquete elegido: lo fija el botón de cada tarjeta de Precios y se muestra en el formulario ---------- */
