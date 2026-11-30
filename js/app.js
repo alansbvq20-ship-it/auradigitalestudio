@@ -150,15 +150,13 @@ const PRECIOS = {
    STUDIO_EMAIL:    adónde llegan las consultas.
    WEB3FORMS_KEY:   access key de web3forms.com. Sin key (o si el envío falla),
                     se ofrece enviar el mensaje desde el correo del cliente.
-   WHATSAPP_NUMBER: formato internacional sin "+" ni espacios (ej.: 5491122334455).
-                    Mientras diga [549XXXXXXXXXX] el botón de WhatsApp queda oculto.
-   GA_ID:           ID de medición de Google Analytics 4 (ej.: G-AB12CD34EF).
-                    Mientras diga [G-XXXXXXX] no se carga Analytics ni se muestra el banner de cookies. */
+   WHATSAPP_CONTACTOS: formato internacional sin "+" ni espacios; cada uno con nombre, área y mensaje. */
 const STUDIO_EMAIL = "sistemas@auradigitalestudio.com";
+const WHATSAPP_CONTACTOS = [
+  { nombre: "Alan", area: "Ventas y presupuestos", numero: "5491136552675", texto: "Hola Aura, quiero consultar por un proyecto" },
+  { nombre: "Juan", area: "Soporte a clientes", numero: "5491151021590", texto: "Hola Juan, necesito soporte" }
+];
 const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
-const WHATSAPP_NUMBER = "[549XXXXXXXXXX]";
-const WHATSAPP_TEXT = "Hola Aura, quiero consultar por un proyecto";
-const GA_ID = "[G-XXXXXXX]";
 
 (function () {
   "use strict";
@@ -172,89 +170,51 @@ const GA_ID = "[G-XXXXXXX]";
   /* ---------- Año del footer ---------- */
   document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Analytics (GA4) + banner de cookies ---------- */
-  const GA_ON = /^G-[A-Z0-9]{6,}$/i.test(GA_ID);
-  let gaLoaded = false;
-  function loadGA() {
-    if (!GA_ON || gaLoaded) return;
-    gaLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", GA_ID);
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
-    document.head.appendChild(s);
-  }
-  /* Evento a Analytics: solo se envía si el visitante aceptó y GA está activo */
-  function track(name, params) {
-    if (GA_ON && gaLoaded && typeof window.gtag === "function") window.gtag("event", name, params || {});
-  }
-  function removeGA() {
-    window["ga-disable-" + GA_ID] = true;
-    document.cookie.split(";").forEach(c => {
-      const n = c.split("=")[0].trim();
-      if (n === "_ga" || n.indexOf("_ga_") === 0) {
-        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
-        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=." + location.hostname;
-      }
-    });
-  }
-  let banner = null;
-  function setCookieOffset() {
-    document.documentElement.style.setProperty("--cookie-h", banner ? banner.offsetHeight + "px" : "0px");
-  }
-  function closeBanner() {
-    if (banner) { banner.remove(); banner = null; }
-    setCookieOffset();
-  }
-  function choose(value) {
-    const wasLoaded = gaLoaded;
-    store.set("aura_consent", value);
-    closeBanner();
-    if (value === "granted") { window["ga-disable-" + GA_ID] = false; loadGA(); }
-    else if (wasLoaded) removeGA();
-  }
-  function showBanner() {
-    if (banner) return;
-    banner = document.createElement("div");
-    banner.className = "cookie";
-    banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", "Aviso de cookies");
-    banner.innerHTML =
-      '<div class="wrap"><p>Usamos cookies de Google Analytics para medir cómo se usa el sitio y mejorarlo. ' +
-      'Solo se activan si las aceptás. Más información en la <a href="' + (document.body.dataset.root || "") + 'privacidad.html">Política de Privacidad</a>.</p>' +
-      '<div class="row"><button type="button" class="btn ghost" data-c="denied">Rechazar</button>' +
-      '<button type="button" class="btn" data-c="granted">Aceptar</button></div></div>';
-    banner.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) choose(b.dataset.c); });
-    document.body.appendChild(banner);
-    setCookieOffset();
-  }
-  if (GA_ON) {
-    const prefs = $("cookie-prefs");
-    if (prefs) { prefs.hidden = false; prefs.addEventListener("click", showBanner); }
-    const c = store.get("aura_consent");
-    if (c === "granted") loadGA();
-    else if (c !== "denied") showBanner();
-    addEventListener("resize", setCookieOffset);
-  }
-
-  /* ---------- Botón flotante de WhatsApp ---------- */
-  const wa = $("wa-btn");
-  if (wa) {
-    const num = String(WHATSAPP_NUMBER).replace(/[\s+\-()]/g, "");
-    if (/^\d{10,15}$/.test(num)) {
-      wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(WHATSAPP_TEXT).replace(/%2C/g, ",");
-      wa.hidden = false;
-      document.body.classList.add("has-wa");
-      wa.addEventListener("click", () => track("whatsapp_click", { link_url: wa.href }));
-    }
-  }
-
   /* ---------- Proyectos (casos de éxito) ---------- */
   const SERV = { Code: "Aura Code", Growth: "Aura Growth", Brand: "Aura Brand" };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  /* ---------- WhatsApp: botón flotante con menú de contactos + lista en Contacto ---------- */
+  const waLink = c => "https://wa.me/" + c.numero + "?text=" + encodeURIComponent(c.texto).replace(/%2C/g, ",");
+  const waContacts = WHATSAPP_CONTACTOS.filter(c => /^\d{10,15}$/.test(String(c.numero)));
+  const waBtn = $("wa-btn"), waMenu = $("wa-menu"), waWrap = $("wa-wrap");
+  if (waBtn && waMenu && waWrap && waContacts.length) {
+    const closeMenu = focusBtn => {
+      if (waMenu.hidden) return;
+      waMenu.hidden = true;
+      waBtn.setAttribute("aria-expanded", "false");
+      if (focusBtn) waBtn.focus();
+    };
+    waContacts.forEach(c => {
+      const a = el("a", "wa-item");
+      a.href = waLink(c); a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", c.nombre + ", " + c.area + " (se abre en una pestaña nueva)");
+      a.appendChild(el("b", "", c.nombre));
+      a.appendChild(el("span", "", c.area));
+      a.addEventListener("click", () => closeMenu(false));
+      waMenu.appendChild(a);
+    });
+    waBtn.addEventListener("click", () => {
+      const open = waMenu.hidden;
+      waMenu.hidden = !open;
+      waBtn.setAttribute("aria-expanded", String(open));
+      if (open) waMenu.querySelector("a").focus({ preventScroll: true });
+    });
+    document.addEventListener("click", e => { if (!waWrap.contains(e.target)) closeMenu(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(true); });
+    waWrap.addEventListener("focusout", e => { if (!waMenu.hidden && e.relatedTarget && !waWrap.contains(e.relatedTarget)) closeMenu(false); });
+    waWrap.hidden = false;
+    document.body.classList.add("has-wa");
+  }
+  const waList = $("c-wa-list");
+  if (waList && waContacts.length) {
+    waContacts.forEach(c => {
+      const a = el("a", "", c.nombre + " · " + c.area);
+      a.href = waLink(c); a.target = "_blank"; a.rel = "noopener noreferrer";
+      waList.appendChild(a);
+    });
+    waList.closest("li").hidden = false;
+  }
   const safeUrl = u => u && !/^\s*(javascript|data|vbscript):/i.test(u);
   /* ---------- Lightbox de capturas: abre en grande, flechas, Escape y clic afuera cierran ---------- */
   const lightbox = (function () {
@@ -683,7 +643,6 @@ const GA_ID = "[G-XXXXXXX]";
       const done = () => {
         form.hidden = true;
         note.style.color = "var(--ok)"; note.textContent = "¡Listo! Te avisamos apenas lancemos."; note.hidden = false;
-        track("lista_espera", { servicio: picked });
         memLast = Date.now(); store.set(LOCK_KEY, String(memLast)); tickLock();
       };
       /* Honeypot tildado = bot: simulamos éxito sin enviar nada */
@@ -797,8 +756,6 @@ const GA_ID = "[G-XXXXXXX]";
           sent = true;
           note.style.color = "var(--ok)";
           note.textContent = "Listo, " + name + ". Recibimos tu consulta y te respondemos a " + mail + " en menos de 24 horas hábiles.";
-          track("generate_lead", { form_id: "contacto", servicios: needs.join(", "), mantenimiento: mant ? "si" : "no" });
-          track("form_submit", { form_id: "contacto" });
           form.reset(); resetExpress(); setPaquete(""); modoIdea(false);
         } catch (err) {
           note.style.color = "var(--warn)"; note.textContent = "No pudimos enviar el formulario desde acá.";

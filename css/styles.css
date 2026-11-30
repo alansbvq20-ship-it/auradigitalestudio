@@ -240,17 +240,11 @@ footer a:hover,footer .linkbtn:hover{color:var(--accent-text)}
 body.has-wa .fbottom{padding-bottom:calc(1.5rem + 64px)}
 
 /* WhatsApp flotante */
-.wa{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--cookie-h,0px));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--on-accent);box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 4px rgba(30,144,255,.14);transition:transform .2s,background .2s,bottom .2s}
+.wa-wrap{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
+.wa{width:56px;height:56px;border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--on-accent);box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 4px rgba(30,144,255,.14);transition:transform .2s,background .2s}
 .wa:hover{background:var(--btn-hover);box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 4px rgba(30,144,255,.3),0 0 22px rgba(30,144,255,.5);transform:translateY(-2px)}
 .wa svg{width:28px;height:28px;fill:currentColor}
 @media (max-width:520px){.wa{width:50px;height:50px}.wa svg{width:25px;height:25px}}
-
-/* banner de cookies */
-.cookie{position:fixed;z-index:40;left:0;right:0;bottom:0;background:rgba(11,20,56,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line-2)}
-.cookie .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:.9rem;padding-bottom:max(.9rem,env(safe-area-inset-bottom,0px))}
-.cookie p{flex:1 1 320px;font-size:.9rem;color:var(--muted)}
-.cookie .row{display:flex;gap:.6rem;flex-wrap:wrap}
-.cookie .btn{padding:.55rem 1.1rem;font-size:.92rem}
 
 /* páginas internas */
 .page{padding-block:clamp(48px,7vw,96px)}
@@ -261,7 +255,6 @@ body.has-wa .fbottom{padding-bottom:calc(1.5rem + 64px)}
 .prose p{margin-bottom:1rem}
 .prose ul{padding-left:1.2rem;display:grid;gap:.4rem;margin:0 0 1rem}
 .prose a{color:var(--accent-text)}
-.todo{color:var(--warn);font-size:.92em;font-weight:500}
 .notfound{min-height:calc(100vh - 72px);display:grid;place-items:center;text-align:center;padding-block:48px}
 .notfound .logo-sm{width:min(340px,80%);margin:0 auto 1rem}
 .notfound .logo-sm img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
@@ -476,3 +469,13 @@ html.lb-open{overflow:hidden}
 @media (min-width:1100px){
   #precios #px-plans.plans{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Menú del botón de WhatsApp */
+.wa-menu{display:grid;gap:.5rem;min-width:min(260px,calc(100vw - 32px));padding:.5rem;background:var(--card);border:1px solid var(--line-2);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:wa-in .18s ease-out}
+.wa-item{text-decoration:none;display:grid;gap:.1rem;padding:.7rem .9rem;border-radius:7px;color:var(--text);border:1px solid var(--line)}
+.wa-item b{font-weight:700}
+.wa-item span{font-size:.88rem;color:var(--muted)}
+.wa-item:hover,.wa-item:focus-visible{background:rgba(30,144,255,.12);border-color:var(--accent);color:var(--accent-text)}
+@keyframes wa-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wa-menu{animation:none}}
+.contact li .wa-links{display:grid;gap:.15rem}
