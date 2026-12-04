@@ -136,7 +136,7 @@ const SERVICIOS_ACTIVOS = { Code: true, AI: true };
    express:    extra opcional del paquete (casilla en la tarjeta): { etiqueta, usd (se suma al precio), entrega (reemplaza el plazo) }.
    incluyeTodas: texto que se muestra debajo de las tarjetas.
    mantenimiento: agregado opcional mensual (sin cuotas).
-   ia:         grupo "Aura IA" debajo de los paquetes de Code: { titulo, paquetes (misma estructura), abono (OBLIGATORIO, mensual, sin cuotas), nota }.
+   ia:         grupo "Aura AI" debajo de los paquetes de Code: { titulo, paquetes (misma estructura), abono (OBLIGATORIO, mensual, sin cuotas), nota }.
    Si la cotización no carga, se muestran solo los precios en USD. */
 const PRECIOS = {
   tipoDolar: "oficial",
@@ -168,10 +168,10 @@ const PRECIOS = {
     }
   ],
   mantenimiento: { nombre: "Abono de mantenimiento", usd: 20, periodo: "mes", descripcion: "Hosting, actualizaciones y soporte." },
-  /* Grupo propio de Aura IA (mismas claves que los paquetes de arriba). El abono es OBLIGATORIO con cualquiera de sus paquetes. */
+  /* Grupo propio de Aura AI (mismas claves que los paquetes de arriba). El abono es OBLIGATORIO con cualquiera de sus paquetes. */
   ia: {
-    titulo: "Aura IA · Automatización con IA",
-    abono: { nombre: "Abono Aura IA", usd: 25, periodo: "mes", descripcion: "Monitoreo, ajustes y soporte de tus automatizaciones." },
+    titulo: "Aura AI · Automatización con IA",
+    abono: { nombre: "Abono Aura AI", usd: 25, periodo: "mes", descripcion: "Monitoreo, ajustes y soporte de tus automatizaciones." },
     nota: "Los costos de uso de terceros (plataforma de automatización, IA y mensajes de WhatsApp) se abonan aparte según el consumo.",
     paquetes: [
       {
@@ -447,7 +447,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
   function setPaquete(nombre) {
     paquete = nombre || "";
     const n = $("c-pack-name"); if (n) n.textContent = paqueteTexto() || "A definir";
-    /* Aura IA: el abono mensual es obligatorio, así que se avisa y el mantenimiento de Code no aplica */
+    /* Aura AI: el abono mensual es obligatorio, así que se avisa y el mantenimiento de Code no aplica */
     const esIA = !!(typeof PRECIOS !== "undefined" && PRECIOS.ia && (PRECIOS.ia.paquetes || []).some(p => p.nombre === paquete));
     const ab = $("c-abono-ia"), mantL = $("c-mant") && $("c-mant").closest("label");
     if (ab) { ab.hidden = !esIA; if (esIA) $("c-abono-ia-txt").textContent = "USD " + PRECIOS.ia.abono.usd + "/" + (PRECIOS.ia.abono.periodo || "mes"); }
@@ -497,7 +497,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     /* Mensaje precargado: se actualiza solo mientras nadie lo haya editado */
     const prefill = p => {
       const msg = $("c-msg"); if (!msg) return;
-      const t = "Hola, quiero consultar por " + paqueteTexto() + " (" + (p.desde ? "desde " : "") + "USD " + usd(precioDe(p)) + ")." + (iaNombres.includes(p.nombre) ? " Incluye el abono Aura IA de USD " + usd(IA.abono.usd) + "/mes." : "") + "\n";
+      const t = "Hola, quiero consultar por " + paqueteTexto() + " (" + (p.desde ? "desde " : "") + "USD " + usd(precioDe(p)) + ")." + (iaNombres.includes(p.nombre) ? " Incluye el abono Aura AI de USD " + usd(IA.abono.usd) + "/mes." : "") + "\n";
       if (!msg.value.trim() || msg.value === autoMsg) { msg.value = t; autoMsg = t; }
     };
     resetExpress = () => { expressOn = false; document.querySelectorAll(".px-express-in").forEach(i => { i.checked = false; }); refreshers.forEach(r => r()); };
@@ -595,16 +595,16 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     };
     armarPlanes(PRECIOS.paquetes, $("px-plans"));
 
-    /* Grupo Aura IA: paquetes + abono obligatorio + nota de costos de terceros */
+    /* Grupo Aura AI: paquetes + abono obligatorio + nota de costos de terceros */
     const gIA = $("px-ia");
     if (gIA && IA) {
-      $("px-ia-title").textContent = IA.titulo || "Aura IA · Automatización con IA";
+      $("px-ia-title").textContent = IA.titulo || "Aura AI · Automatización con IA";
       armarPlanes(IA.paquetes, $("px-plans-ia"));
       const ab = IA.abono;
       if (ab && ab.usd) {
         const card = el("div", "maint maint-req reveal");
         const txt = el("div", "maint-txt");
-        txt.append(el("span", "plan-opt", "Obligatorio en todos los paquetes de Aura IA"), el("h3", "", ab.nombre));
+        txt.append(el("span", "plan-opt", "Obligatorio en todos los paquetes de Aura AI"), el("h3", "", ab.nombre));
         if (ab.descripcion) txt.appendChild(el("p", "", ab.descripcion));
         const price = el("div", "plan-price");
         price.appendChild(el("b", "", "USD " + usd(ab.usd) + (ab.periodo ? "/" + ab.periodo : "")));
@@ -802,7 +802,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
       const wapp = $("c-wa").value.trim(), mant = $("c-mant").checked;
       const mantTxt = mant ? "Sí (" + ($("c-mant-txt").textContent || "").trim() + ")" : "No";
       const esIA = !$("c-abono-ia").hidden, abonoTxt = esIA ? "Sí, obligatorio (" + $("c-abono-ia-txt").textContent + ")" : "";
-      const body = "Nombre: " + name + "\nEmail: " + mail + (wapp ? "\nWhatsApp: " + wapp : "") + "\nPaquete elegido: " + needs[0] + (esIA ? "\nAbono Aura IA: " + abonoTxt : "\nMantenimiento mensual: " + mantTxt) + "\n\n" + msg;
+      const body = "Nombre: " + name + "\nEmail: " + mail + (wapp ? "\nWhatsApp: " + wapp : "") + "\nPaquete elegido: " + needs[0] + (esIA ? "\nAbono Aura AI: " + abonoTxt : "\nMantenimiento mensual: " + mantTxt) + "\n\n" + msg;
       note.hidden = false;
       /* Honeypot tildado = bot: simulamos éxito sin enviar nada */
       if ($("c-botcheck").checked) { note.style.color = "var(--ok)"; note.textContent = "Listo. Recibimos tu consulta."; startLock(); return; }
@@ -812,7 +812,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
         try {
           const r = await fetch("https://api.web3forms.com/submit", {
             method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: "Web Aura Digital", replyto: mail, name, email: mail, servicios: needs.join(", "), whatsapp: wapp || "No informado", mantenimiento_mensual: esIA ? "No aplica (Aura IA)" : mantTxt, ...(esIA ? { abono_aura_ia: abonoTxt } : {}), message: body, botcheck: $("c-botcheck").checked })
+            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: "Web Aura Digital", replyto: mail, name, email: mail, servicios: needs.join(", "), whatsapp: wapp || "No informado", mantenimiento_mensual: esIA ? "No aplica (Aura AI)" : mantTxt, ...(esIA ? { abono_aura_ai: abonoTxt } : {}), message: body, botcheck: $("c-botcheck").checked })
           });
           const j = await r.json();
           if (!j.success) throw new Error(j.message);
