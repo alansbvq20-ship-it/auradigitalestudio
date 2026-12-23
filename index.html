@@ -35,8 +35,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Michroma&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=40">
-<link rel="stylesheet" href="css/logo.css?v=4">
+<link rel="stylesheet" href="css/styles.css?v=41">
+<link rel="stylesheet" href="css/logo.css?v=7">
 <script>document.documentElement.classList.add("js")</script>
 
 <script type="application/ld+json">
@@ -61,7 +61,7 @@
   }
 }
 </script>
-<script src="js/app.js?v=39" defer></script>
+<script src="js/app.js?v=42" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -96,6 +96,9 @@
       </div>
     </div>
     <div class="hero-glow">
+      <div class="hl-wrap">
+      <!-- Resplandor pre-renderizado (img/logo-glow.webp): solo anima opacity, sin filtros SVG -->
+      <img class="hl-glowimg" src="img/logo-glow.webp" alt="" width="840" height="735" decoding="async" aria-hidden="true">
       <svg class="hero-logo" viewBox="0 0 400 330" role="img" aria-labelledby="hl-logo-title">
         <title id="hl-logo-title">Aura Digital Estudio</title>
         <defs>
@@ -109,21 +112,10 @@
           <linearGradient id="hl-swoosh" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stop-color="#3ab8ff"/><stop offset=".55" stop-color="#1e6bff"/><stop offset="1" stop-color="#6a5cff"/>
           </linearGradient>
-          <filter id="hl-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="3" result="b1"/>
-            <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b2"/>
-            <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b3"/>
-            <feMerge><feMergeNode in="b3"/><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
           <radialGradient id="hl-flashg"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".9"/><stop offset=".35" stop-color="#1e90ff" stop-opacity=".35"/><stop offset="1" stop-color="#1e90ff" stop-opacity="0"/></radialGradient>
         </defs>
         <circle class="flash" cx="200" cy="140" r="170" fill="url(#hl-flashg)"/>
 
-        <g class="glowlayer" filter="url(#hl-glow)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
-          <path d="M118 222 L190 52 Q200 32 210 52 L282 222" stroke="var(--cyan)"/>
-          <path d="M168 196 L200 120 L232 196" stroke="var(--violet)"/>
-          <path d="M86 182 C150 128 300 104 314 148 C324 182 250 200 176 214" stroke="url(#hl-swoosh)"/>
-        </g>
         <!-- one continuous A (no seam at the apex), the ring on top, then a short patch of the right leg over the ring's lower pass = woven look -->
         <g fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path class="tube t1" d="M118 222 L190 52 Q200 32 210 52 L282 222" stroke="url(#hl-tube)" stroke-width="18"/>
@@ -137,13 +129,17 @@
       <path d="M255.7 160 L272.7 200" stroke="url(#hl-tube)" stroke-width="18"/>
       <path d="M255.7 160 L272.7 200" stroke="var(--core)" stroke-width="2.6"/>
         </g>
-        <!-- traveling light along the swoosh -->
-        <path class="spark" pathLength="1" d="M86 182 C150 128 300 104 314 148 C324 182 250 200 176 214" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" filter="url(#hl-glow)"/>
+        <!-- traveling light along the swoosh: halo grueso semitransparente + núcleo, sin filtros -->
+        <g class="spark-g">
+          <path class="spark-halo" pathLength="1" d="M86 182 C150 128 300 104 314 148 C324 182 250 200 176 214" fill="none" stroke="#bfe6ff" stroke-width="10" stroke-linecap="round"/>
+          <path class="spark" pathLength="1" d="M86 182 C150 128 300 104 314 148 C324 182 250 200 176 214" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </g>
 
         <!-- wordmark -->
         <text class="word" x="200" y="282" text-anchor="middle" font-family="Michroma, Eurostile, Arial Black, sans-serif" font-size="46" letter-spacing="6">AURA</text>
         <text class="hl-sub" x="200" y="316" text-anchor="middle" font-family="Michroma, Eurostile, Arial, sans-serif" font-size="13" fill="#eaf0fb">DIGITAL ESTUDIO</text>
       </svg>
+      </div>
     </div>
   </div>
 </header>
@@ -316,7 +312,8 @@
           </div>
           <p class="pack">Paquete elegido: <b id="c-pack-name">A definir</b> <a href="#precios" id="c-pack-change">cambiar</a></p>
           <p class="pack" id="c-abono-ia" hidden>Incluye el abono Aura AI (obligatorio): <b id="c-abono-ia-txt">USD 25/mes</b></p>
-          <label class="consent" for="c-mant"><input type="checkbox" id="c-mant"><span>Quiero sumar el mantenimiento mensual (<span id="c-mant-txt">USD 20/mes</span>)</span></label>
+          <p class="pack" id="c-mant-ob" hidden>Incluye el mantenimiento mensual (obligatorio en apps móviles): <b>USD 30/mes</b></p>
+          <label class="consent" for="c-mant"><input type="checkbox" id="c-mant"><span>Quiero sumar el mantenimiento mensual (<span id="c-mant-txt">USD 30/mes</span>)</span></label>
           <div>
             <label for="c-msg"><span>Mensaje <span class="req" aria-hidden="true">*</span></span><textarea id="c-msg" rows="6" required placeholder="Ej.: necesito una tienda online para mi negocio" aria-describedby="e-msg"></textarea></label>
             <p class="field-err" id="e-msg" role="alert"></p>

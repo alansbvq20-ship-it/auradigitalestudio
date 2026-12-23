@@ -135,13 +135,13 @@ const SERVICIOS_ACTIVOS = { Code: true, AI: true };
    entrega:    plazo estimado de entrega que se muestra en la tarjeta ("Entrega estimada: …"). Ajustalo a gusto.
    express:    extra opcional del paquete (casilla en la tarjeta): { etiqueta, usd (se suma al precio), entrega (reemplaza el plazo) }.
    incluyeTodas: texto que se muestra debajo de las tarjetas.
-   mantenimiento: agregado opcional mensual (sin cuotas).
+   mantenimiento: agregado mensual (sin cuotas); opcional, salvo en los paquetes con mantObligatorio: true (apps móviles).
    ia:         grupo "Aura AI" debajo de los paquetes de Code: { titulo, paquetes (misma estructura), abono (OBLIGATORIO, mensual, sin cuotas), nota }.
    Si la cotización no carga, se muestran solo los precios en USD. */
 const PRECIOS = {
   tipoDolar: "oficial",
   cuotas: 3,
-  cartel: "Precios de lanzamiento para los primeros 10 clientes",
+  cartel: "",
   incluyeTodas: "Todas las webs incluyen SEO inicial, diseño adaptado a celular y formulario de contacto.",
   paquetes: [
     {
@@ -161,13 +161,13 @@ const PRECIOS = {
       incluye: ["Catálogo de productos", "Carrito y pagos con Mercado Pago", "Envíos"]
     },
     {
-      nombre: "Apps a Medida", usd: 150, desde: true, destacado: false, entrega: "desde 10 semanas",
+      nombre: "Apps a Medida", usd: 150, desde: true, destacado: false, entrega: "desde 10 semanas", mantObligatorio: true,
       descripcion: "Apps de turnos, gestión y más, hechas para tu negocio.",
       incluye: ["Apps de turnos, gestión y más"],
       ejemplo: { texto: "Ejemplo: SICO, coordinación operativa para bomberos", enlace: "#proyectos" }
     }
   ],
-  mantenimiento: { nombre: "Abono de mantenimiento", usd: 20, periodo: "mes", descripcion: "Hosting, actualizaciones y soporte." },
+  mantenimiento: { nombre: "Abono de mantenimiento", usd: 30, periodo: "mes", descripcion: "Hosting, actualizaciones y soporte. Obligatorio en las apps móviles." },
   /* Grupo propio de Aura AI (mismas claves que los paquetes de arriba). El abono es OBLIGATORIO con cualquiera de sus paquetes. */
   ia: {
     titulo: "Aura AI · Automatización con IA",
@@ -451,7 +451,12 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     const esIA = !!(typeof PRECIOS !== "undefined" && PRECIOS.ia && (PRECIOS.ia.paquetes || []).some(p => p.nombre === paquete));
     const ab = $("c-abono-ia"), mantL = $("c-mant") && $("c-mant").closest("label");
     if (ab) { ab.hidden = !esIA; if (esIA) $("c-abono-ia-txt").textContent = "USD " + PRECIOS.ia.abono.usd + "/" + (PRECIOS.ia.abono.periodo || "mes"); }
-    if (mantL) { mantL.hidden = esIA; if (esIA) { $("c-mant").checked = false; $("c-mant").dispatchEvent(new Event("change")); } }
+    const d = paqueteDef(paquete), mantOb = !!(d && d.mantObligatorio), mn = $("c-mant-ob");
+    if (mn) mn.hidden = !mantOb;
+    if (mantL) {
+      mantL.hidden = esIA || mantOb;
+      if (esIA || mantOb) { $("c-mant").checked = mantOb; $("c-mant").dispatchEvent(new Event("change")); }
+    }
     document.querySelectorAll(".plan[data-pkg]").forEach(c => {
       const on = !!paquete && c.dataset.pkg === paquete;
       c.classList.toggle("selected", on);
@@ -620,7 +625,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     if (m && m.usd) {
       const card = el("div", "maint reveal");
       const txt = el("div", "maint-txt");
-      txt.append(el("span", "plan-opt", "Agregado opcional"), el("h3", "", m.nombre));
+      txt.append(el("span", "plan-opt", "Opcional · obligatorio en apps móviles"), el("h3", "", m.nombre));
       if (m.descripcion) txt.appendChild(el("p", "", m.descripcion));
       const price = el("div", "plan-price");
       const mTxt = "USD " + usd(m.usd) + (m.periodo ? "/" + m.periodo : "");
@@ -720,6 +725,16 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
   }
 
 
+  /* ---------- Logo del hero: pausa las animaciones cuando no se ve (fuera de pantalla o pestaña oculta) ---------- */
+  (function () {
+    const wrap = document.querySelector(".hl-wrap"), hero = $("inicio");
+    if (!wrap || !hero) return;
+    let enPantalla = true;
+    const aplicar = () => wrap.classList.toggle("hl-paused", !enPantalla || document.hidden);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { enPantalla = es[es.length - 1].isIntersecting; aplicar(); }).observe(hero);
+    document.addEventListener("visibilitychange", aplicar);
+  })();
+
   /* ---------- Servicios activos (ver SERVICIOS_ACTIVOS arriba) ---------- */
   document.querySelectorAll("[data-servicio]").forEach(n => { if (SERVICIOS_ACTIVOS[n.dataset.servicio] !== true) n.hidden = true; });
 
@@ -800,7 +815,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
       const needs = [paqueteTexto() || "A definir"];
       const subject = "Nueva consulta web: " + name + (needs.length ? " (" + needs.join(", ") + ")" : "");
       const wapp = $("c-wa").value.trim(), mant = $("c-mant").checked;
-      const mantTxt = mant ? "Sí (" + ($("c-mant-txt").textContent || "").trim() + ")" : "No";
+      const mantTxt = mant ? (!$("c-mant-ob").hidden ? "Sí, obligatorio (" : "Sí (") + ($("c-mant-txt").textContent || "").trim() + ")" : "No";
       const esIA = !$("c-abono-ia").hidden, abonoTxt = esIA ? "Sí, obligatorio (" + $("c-abono-ia-txt").textContent + ")" : "";
       const body = "Nombre: " + name + "\nEmail: " + mail + (wapp ? "\nWhatsApp: " + wapp : "") + "\nPaquete elegido: " + needs[0] + (esIA ? "\nAbono Aura AI: " + abonoTxt : "\nMantenimiento mensual: " + mantTxt) + "\n\n" + msg;
       note.hidden = false;
