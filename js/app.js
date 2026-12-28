@@ -23,7 +23,7 @@ const PROYECTOS = [
     desafio: "Gestionar recibos de sueldo, vacaciones, licencias y firma digital de los empleados.",
     solucion: "Plataforma web con panel de administración, seguimiento de conformidad de recibos y validación de identidad.",
     imagen: "img/proyectos/somos-roverano-oscuro.jpg",
-    alt: "Panel de administración de Somos Roverano: empleados activos, recibos pendientes de conformidad, vacaciones, licencias e identidad"
+    alt: "Inicio de Somos Roverano: empleados, seguimiento de recibos, vacaciones, licencias e identidad"
   },
   {
     cliente: "NEXO Roverano — CRM comercial",
@@ -67,7 +67,7 @@ const PROYECTOS = [
       { src: "img/proyectos/atelier-dulce-insumos.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: listado de insumos con sus precios" },
       { src: "img/proyectos/atelier-dulce-recetas.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: recetas con su costo calculado" },
       { src: "img/proyectos/atelier-dulce-produccion.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: plan de producción diario" },
-      { src: "img/proyectos/atelier-dulce-stock.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: stock con historial de movimientos" }
+      { src: "img/proyectos/atelier-dulce-stock.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: stock inicial y pestañas de materia prima, productos y movimientos" }
     ]
   },
   {
@@ -94,7 +94,7 @@ const PROYECTOS = [
       { src: "img/proyectos/sico-bombero.webp", w: 360, h: 654, alt: "SICO: interfaz del bombero con su perfil, intervención activa y estadísticas" },
       { src: "img/proyectos/sico-operador.webp", w: 360, h: 647, alt: "SICO: panel del operador con la intervención en curso, personal en camino, distancia y tiempo estimado de llegada" },
       { src: "img/proyectos/sico-respuesta.webp", w: 340, h: 579, alt: "SICO: respuesta inmediata del bombero ante un aviso de emergencia" },
-      { src: "img/proyectos/sico-avisos.webp", w: 340, h: 579, alt: "SICO: avisos segmentados a los bomberos" },
+      { src: "img/proyectos/sico-avisos.webp", w: 340, h: 579, alt: "SICO: formulario de nuevo aviso con mensaje, destinatario y destino" },
       { src: "img/proyectos/sico-intervencion.webp", w: 340, h: 579, alt: "SICO: estado de la intervención en curso" }
     ]
   }
@@ -115,7 +115,7 @@ const STATS = [
    Logos de clientes reales (con su permiso). Vacío = la franja no se muestra.
    Ej.: { nombre: "Cliente", logo: "img/clientes/cliente.svg", link: "https://www.ejemplo.com" } (link opcional) */
 const CLIENTES = [
-  { nombre: "Lebloc", logo: "img/clientes/lebloc.png" },
+  { nombre: "Le Bloc", logo: "img/clientes/lebloc.png" },
   { nombre: "Roverano", logo: "img/clientes/roverano.png" },
   { nombre: "SBVQ", logo: "img/clientes/sbvq.jpg" },
   { nombre: "Enclave", logo: "img/clientes/enclave.jpeg" }
@@ -131,7 +131,7 @@ const SERVICIOS_ACTIVOS = { Code: true, AI: true };
    tipoDolar:  "oficial" | "blue" | "bolsa" (MEP). Se consulta https://dolarapi.com/v1/dolares/{tipoDolar} y se usa "venta".
    cuotas:     cantidad de cuotas que se muestra bajo cada precio (precio / cuotas, redondeado hacia arriba a USD enteros).
    desde:      true = el precio se muestra como "Desde USD X".
-   destacado:  true = tarjeta marcada como "Más elegido".
+   destacado:  true = tarjeta marcada como "Recomendado".
    entrega:    plazo estimado de entrega que se muestra en la tarjeta ("Entrega estimada: …"). Ajustalo a gusto.
    express:    extra opcional del paquete (casilla en la tarjeta): { etiqueta, usd (se suma al precio), entrega (reemplaza el plazo) }.
    incluyeTodas: texto que se muestra debajo de las tarjetas.
@@ -176,17 +176,17 @@ const PRECIOS = {
     paquetes: [
       {
         nombre: "Automatización simple", usd: 60, desde: true, destacado: false, entrega: "1 semana",
-        descripcion: "Un proceso que se hace solo.",
+        descripcion: "Automatizá un proceso repetitivo.",
         incluye: ["Formulario → planilla o sistema", "Aviso automático por mail o WhatsApp"]
       },
       {
-        nombre: "Recordatorios automáticos", usd: 70, desde: true, destacado: false, entrega: "1 semana",
-        descripcion: "Tus clientes avisados sin que muevas un dedo.",
+        nombre: "Recordatorios automáticos", usd: 70, desde: true, destacado: false, entrega: "desde 3 semanas",
+        descripcion: "Tus clientes reciben el aviso a tiempo, sin que tengas que escribirles uno por uno.",
         incluye: ["Turnos, vencimientos o pagos", "Por WhatsApp o mail"]
       },
       {
-        nombre: "Bot de WhatsApp o Instagram", usd: 90, desde: true, destacado: true, entrega: "2 semanas",
-        descripcion: "Respondé consultas las 24 horas.",
+        nombre: "Bot de WhatsApp o Instagram", usd: 90, desde: true, destacado: true, entrega: "desde 4 semanas",
+        descripcion: "Respuestas automáticas a preguntas frecuentes, las 24 horas.",
         incluye: ["Respuestas automáticas", "Preguntas frecuentes", "Derivación a una persona"]
       },
       {
@@ -328,7 +328,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     }
     function show() {
       const it = items[i];
-      img.src = it.src; img.alt = it.alt || "";
+      img.src = it.src; img.alt = ""; /* el texto lo da el pie de foto visible (figcaption): así no se lee dos veces */
       cap.textContent = it.alt || "";
       const many = items.length > 1;
       prev.hidden = next.hidden = count.hidden = !many;
@@ -363,7 +363,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
         const mobile = p.dispositivo === "mobile";
         const media = el("div", "media " + (mobile ? "is-mobile" : "is-desktop") + (mobile && p.marcoPropio ? " bare" : ""));
         const s = shots[0];
-        const img = el("img"); img.src = s.src; img.alt = ""; /* decorativa: el botón de la tarjeta ya nombra el proyecto */
+        const img = el("img"); img.src = s.src; img.alt = s.alt || ""; /* describe la captura; el botón de la tarjeta nombra el proyecto */
         if (s.w && s.h) { img.width = s.w; img.height = s.h; } else if (mobile) { img.width = 800; img.height = 1739; } else { img.width = 1600; img.height = 1000; }
         img.loading = "lazy"; img.decoding = "async";
         media.appendChild(img);
@@ -527,7 +527,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
       const card = el("article", "plan reveal" + (p.destacado ? " featured" : ""));
       card.dataset.pkg = p.nombre;
       { const sel = el("span", "plan-sel", "✓ Seleccionado"); sel.setAttribute("aria-hidden", "true"); card.appendChild(sel); }
-      if (p.destacado) card.appendChild(el("span", "plan-badge", "Más elegido"));
+      if (p.destacado) card.appendChild(el("span", "plan-badge", "Recomendado"));
       card.appendChild(el("h3", "", p.nombre));
       if (p.descripcion) card.appendChild(el("p", "plan-desc", p.descripcion));
       const price = el("div", "plan-price");
@@ -681,7 +681,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     const ul = $("clients-list");
     const make = (c, clone) => {
       const li = el("li");
-      const img = el("img"); img.src = c.logo; img.alt = clone ? "" : (c.nombre || ""); img.width = 72; img.height = 72; img.decoding = "async";
+      const img = el("img"); img.src = c.logo; img.alt = clone ? "" : (c.nombre ? "Logo de " + c.nombre : ""); if (clone) img.setAttribute("aria-hidden", "true"); img.width = 72; img.height = 72; img.decoding = "async";
       if (safeUrl(c.link)) { const a = el("a"); a.href = c.link; a.target = "_blank"; a.rel = "noopener noreferrer"; if (clone) a.tabIndex = -1; a.appendChild(img); li.appendChild(a); }
       else li.appendChild(img);
       if (clone) { li.setAttribute("aria-hidden", "true"); li.dataset.clone = "1"; }
