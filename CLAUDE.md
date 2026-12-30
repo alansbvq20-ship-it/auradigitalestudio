@@ -44,4 +44,4 @@ Textos en español rioplatense (vos). No inventar clientes, testimonios ni cifra
 - **Cualquier origen externo nuevo** (analytics, mapas, otra API, otra fuente, imágenes de otro dominio, un iframe) hay que **agregarlo a la política en las 3 páginas**, en la directiva que corresponda (`script-src`, `style-src`, `font-src`, `img-src`, `connect-src`, `frame-src`…). Si no, el navegador lo bloquea y solo se ve en la consola.
 
 ## Regla de versiones (cache)
-- Cada vez que se modifique un archivo CSS, JS o imagen, subir su número de versión (`?v=N`) en los links de todas las páginas (`index.html`, `privacidad.html`, `404.html`) **antes de hacer commit**. Si no, los navegadores siguen mostrando la versión vieja. Versiones actuales: `styles.css?v=42`, `app.js?v=48`, `logo.css?v=8`.
+- Cada vez que se modifique un archivo CSS, JS o imagen, subir su número de versión (`?v=N`) en los links de todas las páginas (`index.html`, `privacidad.html`, `404.html`) **antes de hacer commit**. Si no, los navegadores siguen mostrando la versión vieja. Versiones actuales: `styles.css?v=42`, `app.js?v=49`, `logo.css?v=8`.

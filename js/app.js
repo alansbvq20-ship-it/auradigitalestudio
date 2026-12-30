@@ -27,7 +27,7 @@ const PROYECTOS = [
     link: "https://sico-technologies.vercel.app/",
     desafio: "Coordinar en segundos la respuesta de los bomberos ante una emergencia: quién va, a dónde y cuánto tarda.",
     solucion: "App de despacho con interfaz para el bombero y panel para el operador: geolocalización de cada bombero en tiempo real, seguimiento de las unidades en camino, respuesta inmediata a la convocatoria, tiempo estimado de llegada, estado de la intervención y avisos segmentados por destacamento.",
-    resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
+    resultado: "Mejoró el despacho de unidades y los tiempos de respuesta, y se optimizó el uso de los recursos.", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
     capturas: [
       { src: "img/proyectos/sico-bombero.webp", w: 360, h: 654, alt: "SICO: interfaz del bombero con su perfil, intervención activa y estadísticas" },
       { src: "img/proyectos/sico-operador.webp", w: 360, h: 647, alt: "SICO: panel del operador con la intervención en curso, personal en camino, distancia y tiempo estimado de llegada" },
