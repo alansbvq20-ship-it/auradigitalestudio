@@ -24,6 +24,7 @@ const PROYECTOS = [
     dispositivo: "mobile",
     miniatura: "img/proyectos/mini-sico.webp", /* recorte de la parte importante (760×520) para la tarjeta */
     marcoPropio: true, /* las capturas ya traen marco de celular y fondo transparente: no se les agrega otro */
+    link: "https://sico-technologies.vercel.app/",
     desafio: "Coordinar en segundos la respuesta de los bomberos ante una emergencia: quién va, a dónde y cuánto tarda.",
     solucion: "App de despacho con interfaz para el bombero y panel para el operador: geolocalización de cada bombero en tiempo real, seguimiento de las unidades en camino, respuesta inmediata a la convocatoria, tiempo estimado de llegada, estado de la intervención y avisos segmentados por destacamento.",
     resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
