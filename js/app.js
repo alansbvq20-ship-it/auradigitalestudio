@@ -481,6 +481,14 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     });
   }
 
+  /* Lleva a la tarjeta del formulario (no al comienzo de "Contacto"), para que se vea en pantalla también en celular */
+  function irAlFormulario() {
+    const f = $("c-form"), t = f && f.closest(".formcard");
+    if (t) t.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+    else { const c = $("contacto"); if (c) c.scrollIntoView(); }
+  }
+  const clicNormal = e => !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button);
+
   /* Modo "idea": se llega desde "¿Tenés un proyecto en mente?" -> Mensaje más alto, otro placeholder y el cursor ahí */
   const IDEA_PLACEHOLDER = "Contanos tu idea: qué hace tu negocio, qué necesitás y si tenés alguna referencia o fecha en mente.";
   const msgInicial = { ph: ($("c-msg") || {}).placeholder, rows: ($("c-msg") || {}).rows };
@@ -489,7 +497,8 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     m.placeholder = on ? IDEA_PLACEHOLDER : msgInicial.ph;
     m.rows = on ? 12 : msgInicial.rows;
   }
-  document.querySelectorAll("[data-idea]").forEach(a => a.addEventListener("click", () => {
+  document.querySelectorAll("[data-idea]").forEach(a => a.addEventListener("click", e => {
+    if (clicNormal(e)) { e.preventDefault(); irAlFormulario(); }
     resetExpress(); setPaquete("");
     const m = $("c-msg"); if (!m) return;
     if (m.value === autoMsg) m.value = "";
@@ -576,6 +585,14 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
         card.appendChild(lab);
       }
       if (p.entrega) { const e = el("p", "plan-entrega", "Entrega estimada: "); entregaB = el("b", "", p.entrega); e.appendChild(entregaB); card.appendChild(e); }
+      /* Abono mensual de la tarjeta: Aura AI = obligatorio; Webs y apps = mantenimiento (obligatorio solo con mantObligatorio) */
+      { const esIAp = iaNombres.includes(p.nombre), cfg = esIAp ? (IA && IA.abono) : PRECIOS.mantenimiento;
+        if (cfg && cfg.usd) {
+          const obl = esIAp || !!p.mantObligatorio;
+          const a = el("p", "plan-abono" + (obl ? " obl" : ""));
+          a.append((esIAp ? "Abono Aura AI " : "Mantenimiento mensual ") , el("b", "ab-cond", obl ? "obligatorio" : "opcional"), ": USD " + usd(cfg.usd) + "/" + (cfg.periodo || "mes"));
+          card.appendChild(a);
+        } }
       const refresh = () => {
         const t = precioDe(p);
         priceB.textContent = "USD " + usd(t); priceArs.dataset.usd = String(t);
@@ -599,17 +616,12 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
         if (expressOn && !p.express) resetExpress();
         setPaquete(p.nombre);
         prefill(p);
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   /* abrir en otra pestaña: comportamiento normal */
+        if (!clicNormal(e)) return;                            /* abrir en otra pestaña: comportamiento normal */
         e.preventDefault();
-        const bajar = () => {
-          const t = $("contacto");
-          if (location.hash === "#contacto") { if (t) t.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" }); }
-          else location.hash = "#contacto";
-        };
-        if (reduceMotion()) { bajar(); return; }               /* sin animaciones: solo queda marcada */
+        irAlFormulario();
+        if (reduceMotion()) return;                            /* sin animaciones: solo queda marcada */
         card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
-        setTimeout(() => card.classList.remove("flash"), 900);
-        setTimeout(bajar, 650);
+        setTimeout(() => card.classList.remove("flash"), 400);
       });
       card.appendChild(btn);
       plans.appendChild(card);
@@ -620,7 +632,6 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     /* Grupo Aura AI: paquetes + abono obligatorio + nota de costos de terceros */
     const gIA = $("px-ia");
     if (gIA && IA) {
-      $("px-ia-title").textContent = IA.titulo || "Aura AI · Automatización con IA";
       armarPlanes(IA.paquetes, $("px-plans-ia"));
       const ab = IA.abono;
       if (ab && ab.usd) {
@@ -642,7 +653,7 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     if (m && m.usd) {
       const card = el("div", "maint reveal");
       const txt = el("div", "maint-txt");
-      txt.append(el("span", "plan-opt", "Opcional · obligatorio en apps móviles"), el("h3", "", m.nombre));
+      txt.append(el("h3", "", m.nombre));
       if (m.descripcion) txt.appendChild(el("p", "", m.descripcion));
       const price = el("div", "plan-price");
       const mTxt = "USD " + usd(m.usd) + (m.periodo ? "/" + m.periodo : "");
@@ -658,6 +669,33 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
     } else box.hidden = true;
 
     sec.hidden = false;
+
+    /* Pestañas "Webs y apps" / "Automatización con IA" (patrón WAI-ARIA: flechas, Inicio y Fin; activación automática) */
+    const tabsBox = $("px-tabs");
+    const tabs = [$("tab-code"), $("tab-ia")].filter(Boolean);
+    const mostrarTab = (id, enfocar) => {
+      tabs.forEach(t => {
+        const on = t.id === id, pn = $(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+        if (pn) { pn.hidden = !on; if (on) pn.querySelectorAll(".reveal").forEach(n => n.classList.add("in")); }
+      });
+      if (enfocar && $(id)) $(id).focus();
+    };
+    if (tabsBox && IA && tabs.length === 2) {
+      tabsBox.hidden = false;
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => mostrarTab(t.id));
+        t.addEventListener("keydown", e => {
+          const k = e.key; let j = -1;
+          if (k === "ArrowRight") j = (i + 1) % tabs.length; else if (k === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+          else if (k === "Home") j = 0; else if (k === "End") j = tabs.length - 1;
+          if (j < 0) return;
+          e.preventDefault(); mostrarTab(tabs[j].id, true);
+        });
+      });
+      const cambiar = $("c-pack-change");
+      if (cambiar) cambiar.addEventListener("click", () => mostrarTab(iaNombres.includes(paquete) || paquete === "Automatización con IA" ? "tab-ia" : "tab-code"));
+    } else if (tabsBox) { tabsBox.hidden = true; if ($("panel-ia")) $("panel-ia").hidden = true; }
 
     /* Cotización del dólar: si falla o tarda más de 5 s, quedan solo los precios en USD */
     const TIPOS = { oficial: "oficial", blue: "blue", bolsa: "bolsa (MEP)" };
@@ -747,7 +785,8 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
   document.querySelectorAll("[data-servicio]").forEach(n => { if (SERVICIOS_ACTIVOS[n.dataset.servicio] !== true) n.hidden = true; });
 
   /* "Consultar por automatización": deja el formulario con "Paquete elegido: Automatización con IA" y el mensaje listo para completar */
-  document.querySelectorAll("[data-ai]").forEach(a => a.addEventListener("click", () => {
+  document.querySelectorAll("[data-ai]").forEach(a => a.addEventListener("click", e => {
+    if (clicNormal(e)) { e.preventDefault(); irAlFormulario(); }
     resetExpress(); setPaquete("Automatización con IA");
     const m = $("c-msg"); if (!m) return;
     if (m.value === autoMsg) m.value = "";

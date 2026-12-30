@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Michroma&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=42">
+<link rel="stylesheet" href="css/styles.css?v=43">
 <link rel="stylesheet" href="css/logo.css?v=8">
 <script>document.documentElement.classList.add("js")</script>
 
@@ -62,7 +62,7 @@
   }
 }
 </script>
-<script src="js/app.js?v=49" defer></script>
+<script src="js/app.js?v=50" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -234,15 +234,22 @@
         <p class="lead">Paquetes de Aura Code y de Aura AI con precio en dólares y la opción de pagarlos en cuotas.</p>
       </div>
       <p class="launch reveal" id="px-launch"></p>
-      <div class="plans" id="px-plans"></div>
-      <p class="px-incluye" id="px-incluye" hidden></p>
-      <div id="px-maint"></div>
-      <!-- Grupo Aura AI: se arma desde PRECIOS.ia -->
-      <div class="px-group" id="px-ia" hidden>
-        <h3 class="px-group-title" id="px-ia-title">Aura AI · Automatización con IA</h3>
-        <div class="plans" id="px-plans-ia"></div>
-        <div id="px-abono-ia"></div>
-        <p class="fine px-note" id="px-ia-note" hidden></p>
+      <!-- Pestañas: "Webs y apps" (PRECIOS.paquetes) y "Automatización con IA" (PRECIOS.ia); las arma js/app.js -->
+      <div class="px-tabs" id="px-tabs" role="tablist" aria-label="Tipo de servicio" hidden>
+        <button class="px-tab" type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="true">Webs y apps</button>
+        <button class="px-tab" type="button" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="false" tabindex="-1">Automatización con IA</button>
+      </div>
+      <div id="panel-code" role="tabpanel" aria-labelledby="tab-code">
+        <div class="plans" id="px-plans"></div>
+        <p class="px-incluye" id="px-incluye" hidden></p>
+        <div id="px-maint"></div>
+      </div>
+      <div id="panel-ia" role="tabpanel" aria-labelledby="tab-ia" hidden>
+        <div class="px-group" id="px-ia" hidden>
+          <div class="plans" id="px-plans-ia"></div>
+          <div id="px-abono-ia"></div>
+          <p class="fine px-note" id="px-ia-note" hidden></p>
+        </div>
       </div>
       <p class="fine px-note">Valores en dólares estadounidenses (USD).</p>
       <p class="fine px-note" id="px-fx" hidden></p>
@@ -297,7 +304,7 @@
             <label for="c-wa"><span>WhatsApp (opcional)</span><input id="c-wa" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej.: 11 2345 6789" aria-describedby="e-wa"></label>
             <p class="field-err" id="e-wa" role="alert"></p>
           </div>
-          <p class="pack">Paquete elegido: <b id="c-pack-name">A definir</b> <a href="#precios" id="c-pack-change">cambiar</a></p>
+          <p class="pack" aria-live="polite">Paquete elegido: <b id="c-pack-name">A definir</b> <a href="#precios" id="c-pack-change">cambiar</a></p>
           <p class="pack" id="c-abono-ia" hidden>Incluye el abono Aura AI (obligatorio): <b id="c-abono-ia-txt">USD 25/mes</b></p>
           <p class="pack" id="c-mant-ob" hidden>Incluye el mantenimiento mensual (obligatorio en apps móviles): <b>USD 30/mes</b></p>
           <label class="consent" for="c-mant"><input type="checkbox" id="c-mant"><span>Quiero sumar el mantenimiento mensual (<span id="c-mant-txt">USD 30/mes</span>)</span></label>
