@@ -9,7 +9,7 @@ Textos en español rioplatense (vos). No inventar clientes, testimonios ni cifra
 - `404.html` — página de error (usa rutas absolutas `/...`).
 - `css/styles.css` — estilos del sitio (`css/logo.css`: solo el ícono del menú y su brillo `img/nav-glow.webp`. La portada ya no usa el logo animado sino `.hero-phones`: 3 capturas reales, SICO al centro (`img/proyectos/sico-operador.webp`, trae su propio marco) y Le Bloc / Atelier Dulce a los costados (`hero-lebloc.webp`, `hero-atelier.webp`, con el marco puesto por CSS); `img/logo-glow.webp` quedó sin uso) (sistema de diseño abajo).
 - `js/app.js` — toda la lógica; se carga con `defer` en las 3 páginas y cada bloque se activa solo si existen sus elementos.
-- `img/` — `logo.jpg`/`logo.webp` (con `<picture>`), `logo-mark.webp` (ícono "A" del menú), `og-image.jpg` (1200×630; los metas usan `?v=2`), `logo-cuadrado.png` (512×512, logo del JSON-LD), `icon-192.png`, `icon-512.png`.
+- `img/` — `logo.jpg`/`logo.webp` (con `<picture>`), `logo-mark.webp` (ícono "A" del menú), `og-image.jpg` (1200×630; los metas usan `?v=3`), `logo-cuadrado.png` (512×512, logo del JSON-LD), `icon-192.png`, `icon-512.png`.
 - Raíz: `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `CNAME`.
 
 ## Sistema de diseño ("corporativo tech")
@@ -36,6 +36,9 @@ Textos en español rioplatense (vos). No inventar clientes, testimonios ni cifra
 - Sin Analytics ni cookies: el sitio no usa GA4 ni banner de cookies.
 - Formulario: honeypot `botcheck`, bloqueo de reenvío de 30 s (`localStorage.aura_last_send`), validación en español, checkbox de privacidad obligatorio. Sin opciones de "¿Qué necesitás?": el paquete lo elige el botón "Quiero empezar" de cada tarjeta de Precios y se muestra como "Paquete elegido: …" (con enlace "cambiar" a Precios; "a definir" si no eligió); viaja en el asunto, el mensaje y el campo `servicios` de Web3Forms. Campo opcional WhatsApp (`#c-wa`, se valida solo si se completa) y casilla de mantenimiento mensual (`#c-mant`, sincronizada con el botón "Sumar al pedido" de Precios; muestra "USD 30/mes ≈ $…" con la cotización del día; el precio sale de `PRECIOS.mantenimiento`; en los paquetes con `mantObligatorio: true` (Apps a Medida) la casilla se oculta, queda tildada y el form muestra "Incluye el mantenimiento mensual (obligatorio en apps móviles)"). WhatsApp y mantenimiento viajan en el mensaje y como campos `whatsapp` y `mantenimiento_mensual` de Web3Forms.
 - Al agregar páginas, copiar el nav simple, el footer y el botón `#wa-wrap` de `privacidad.html`.
+- Sin JavaScript: proyectos, precios y clientes quedan ocultos y el formulario no envía; `index.html` muestra un `<noscript>` (`.noscript-note`) con mail y WhatsApp. **Esos números están duplicados a mano** (también están en `WHATSAPP_CONTACTOS`): si cambian, actualizar los dos lugares.
+- Footer: link a Instagram (`https://www.instagram.com/auradigitalestudio.ok/`, `target="_blank" rel="noopener noreferrer"`) en las 3 páginas y `sameAs` en el JSON-LD. Es solo navegación: no requiere cambios en la CSP.
+- Accesibilidad móvil: texto mínimo 14 px (12 px solo en etiquetas en MAYÚSCULAS), zonas táctiles ≥44 px (botones, links del footer, puntos del carrusel, casillas), casillas con estilo de marca hechas solo con CSS (sin imágenes `data:`) y foco visible. Aparición con `.reveal` de 0,3 s, sin demoras.
 - Pendientes de contenido: buscar `[Completar]` en el proyecto.
 
 ## Content-Security-Policy
@@ -44,4 +47,4 @@ Textos en español rioplatense (vos). No inventar clientes, testimonios ni cifra
 - **Cualquier origen externo nuevo** (analytics, mapas, otra API, otra fuente, imágenes de otro dominio, un iframe) hay que **agregarlo a la política en las 3 páginas**, en la directiva que corresponda (`script-src`, `style-src`, `font-src`, `img-src`, `connect-src`, `frame-src`…). Si no, el navegador lo bloquea y solo se ve en la consola.
 
 ## Regla de versiones (cache)
-- Cada vez que se modifique un archivo CSS, JS o imagen, subir su número de versión (`?v=N`) en los links de todas las páginas (`index.html`, `privacidad.html`, `404.html`) **antes de hacer commit**. Si no, los navegadores siguen mostrando la versión vieja. Versiones actuales: `styles.css?v=43`, `app.js?v=50`, `logo.css?v=8`.
+- Cada vez que se modifique un archivo CSS, JS o imagen, subir su número de versión (`?v=N`) en los links de todas las páginas (`index.html`, `privacidad.html`, `404.html`) **antes de hacer commit**. Si no, los navegadores siguen mostrando la versión vieja. Versiones actuales: `styles.css?v=44`, `app.js?v=50`, `logo.css?v=8`.
