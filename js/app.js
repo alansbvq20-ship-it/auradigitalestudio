@@ -12,56 +12,52 @@
      imagen:   ruta a una captura (.webp o .jpg) dentro de img/proyectos/ + alt: su descripción
      capturas: alternativa a imagen/alt, varias: [{ src: "...", alt: "...", w, h }, ...] (lightbox con flechas)
      marcoPropio: true si las capturas ya traen marco de celular (no se les agrega otro)
+     miniatura: recorte para la tarjeta (760×520, .webp) en img/proyectos/; si falta se usa la primera captura
      desafio / solucion: una frase cada uno
+     resultado: opcional; solo se muestra en el detalle si tiene texto (no inventar datos)
      link:     URL del proyecto o caso (opcional)
 */
 const PROYECTOS = [
   {
-    cliente: "Somos Roverano — Sistema de Recursos Humanos",
-    tipo: "Sistema web",
-    dispositivo: "desktop",
-    desafio: "Gestionar recibos de sueldo, vacaciones, licencias y firma digital de los empleados.",
-    solucion: "Plataforma web con panel de administración, seguimiento de conformidad de recibos y validación de identidad.",
-    imagen: "img/proyectos/somos-roverano-oscuro.jpg",
-    alt: "Inicio de Somos Roverano: empleados, seguimiento de recibos, vacaciones, licencias e identidad"
-  },
-  {
-    cliente: "NEXO Roverano — CRM comercial",
-    tipo: "Sistema web",
-    dispositivo: "desktop",
-    desafio: "Hacer seguimiento de clientes y oportunidades de venta.",
-    solucion: "Tablero con pipeline, embudo de conversión, alertas de clientes inactivos, tickets y stock.",
-    imagen: "img/proyectos/nexo-roverano-tablero-oscuro.jpg",
-    alt: "Tablero comercial de NEXO Roverano con leads, tasa de conversión, tickets y alertas de clientes sin comprar"
-  },
-  {
-    cliente: "SOS Baterías — Centro de operaciones",
-    tipo: "Sistema web",
-    dispositivo: "desktop",
-    desafio: "Coordinar los móviles de auxilio y los turnos del día.",
-    solucion: "Panel en tiempo real con estado de cada móvil, agenda visual y alertas de atrasos.",
-    imagen: "img/proyectos/sos-baterias-operaciones.jpg",
-    alt: "Centro de operaciones de SOS Baterías con el estado de cada móvil y los servicios del día"
-  },
-  {
-    cliente: "Enclave Reserva — Tienda y gestión de pedidos",
+    cliente: "SICO Technologies — Sistema Integral de Coordinación Operativa",
     tipo: "App a medida",
     dispositivo: "mobile",
-    desafio: "Vender vinos online y administrar pedidos y cobros desde el celular.",
-    solucion: "App de gestión con catálogo, pedidos, ventas y apertura/pausa de la tienda.",
-    /* Varias capturas: se muestran lado a lado y el lightbox permite pasar de una a otra */
+    miniatura: "img/proyectos/mini-sico.webp", /* recorte de la parte importante (760×520) para la tarjeta */
+    marcoPropio: true, /* las capturas ya traen marco de celular y fondo transparente: no se les agrega otro */
+    desafio: "Coordinar en segundos la respuesta de los bomberos ante una emergencia: quién va, a dónde y cuánto tarda.",
+    solucion: "App de despacho con interfaz para el bombero y panel para el operador: geolocalización de cada bombero en tiempo real, seguimiento de las unidades en camino, respuesta inmediata a la convocatoria, tiempo estimado de llegada, estado de la intervención y avisos segmentados por destacamento.",
+    resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
     capturas: [
-      { src: "img/proyectos/enclave-productos-800.jpg", alt: "App de Enclave Reserva en el celular: catálogo de productos con precios" },
-      { src: "img/proyectos/enclave-pedidos-800.jpg", alt: "App de Enclave Reserva en el celular: pedidos por catálogo y particulares" },
-      { src: "img/proyectos/enclave-ventas-800.jpg", alt: "App de Enclave Reserva en el celular: resumen de ventas y cobros" }
+      { src: "img/proyectos/sico-bombero.webp", w: 360, h: 654, alt: "SICO: interfaz del bombero con su perfil, intervención activa y estadísticas" },
+      { src: "img/proyectos/sico-operador.webp", w: 360, h: 647, alt: "SICO: panel del operador con la intervención en curso, personal en camino, distancia y tiempo estimado de llegada" },
+      { src: "img/proyectos/sico-respuesta.webp", w: 340, h: 579, alt: "SICO: respuesta inmediata del bombero ante un aviso de emergencia" },
+      { src: "img/proyectos/sico-avisos.webp", w: 340, h: 579, alt: "SICO: formulario de nuevo aviso con mensaje, destinatario y destino" },
+      { src: "img/proyectos/sico-intervencion.webp", w: 340, h: 579, alt: "SICO: estado de la intervención en curso" }
+    ]
+  },
+  {
+    cliente: "Le Bloc — Liquidación de sueldos",
+    tipo: "App a medida",
+    dispositivo: "mobile",
+    miniatura: "img/proyectos/mini-lebloc.webp", /* recorte de la parte importante (760×520) para la tarjeta */
+    desafio: "Liquidar sueldos todos los meses sin planillas ni errores de cálculo.",
+    solucion: "App que calcula sueldos con descuentos de ley, genera recibos en PDF, exporta a Excel y gestiona aguinaldo y vacaciones.",
+    resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
+    capturas: [
+      { src: "img/proyectos/lebloc-sueldos-liquidacion.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: liquidación mensual" },
+      { src: "img/proyectos/lebloc-sueldos-recibos.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: recibos de sueldo" },
+      { src: "img/proyectos/lebloc-sueldos-mas.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: más opciones, aguinaldo y vacaciones" },
+      { src: "img/proyectos/lebloc-sueldos-empleados.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: listado de empleados" }
     ]
   },
   {
     cliente: "Atelier Dulce — Costos y cotizaciones",
     tipo: "App a medida",
     dispositivo: "mobile",
+    miniatura: "img/proyectos/mini-atelier.webp", /* recorte de la parte importante (760×520) para la tarjeta */
     desafio: "Saber cuánto cuesta realmente cada receta y cotizar sin errores, con precios de insumos que cambian todo el tiempo.",
     solucion: "App que calcula el costo de cada receta a partir de los insumos y lo actualiza solo cuando cambia un precio, con cotizador, plan de producción diario y stock con historial de movimientos.",
+    resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
     capturas: [
       { src: "img/proyectos/atelier-dulce-inicio.jpg", w: 720, h: 1321, alt: "App de Atelier Dulce en el celular: inicio con cantidad de insumos, recetas y cotizaciones, y últimas cotizaciones" },
       { src: "img/proyectos/atelier-dulce-insumos.jpg", w: 720, h: 1435, alt: "App de Atelier Dulce en el celular: listado de insumos con sus precios" },
@@ -71,32 +67,52 @@ const PROYECTOS = [
     ]
   },
   {
-    cliente: "Le Bloc — Liquidación de sueldos",
+    cliente: "Enclave Reserva — Tienda y gestión de pedidos",
     tipo: "App a medida",
     dispositivo: "mobile",
-    desafio: "Liquidar sueldos todos los meses sin planillas ni errores de cálculo.",
-    solucion: "App que calcula sueldos con descuentos de ley, genera recibos en PDF, exporta a Excel y gestiona aguinaldo y vacaciones.",
+    miniatura: "img/proyectos/mini-enclave.webp", /* recorte de la parte importante (760×520) para la tarjeta */
+    desafio: "Vender vinos online y administrar pedidos y cobros desde el celular.",
+    solucion: "App de gestión con catálogo, pedidos, ventas y apertura/pausa de la tienda.",
+    resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
+    /* Varias capturas: se muestran lado a lado y el lightbox permite pasar de una a otra */
     capturas: [
-      { src: "img/proyectos/lebloc-sueldos-liquidacion.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: liquidación mensual" },
-      { src: "img/proyectos/lebloc-sueldos-recibos.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: recibos de sueldo" },
-      { src: "img/proyectos/lebloc-sueldos-mas.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: más opciones, aguinaldo y vacaciones" },
-      { src: "img/proyectos/lebloc-sueldos-empleados.jpg", w: 720, h: 1321, alt: "App de liquidación de sueldos de Le Bloc en el celular: listado de empleados" }
+      { src: "img/proyectos/enclave-productos-800.jpg", alt: "App de Enclave Reserva en el celular: catálogo de productos con precios" },
+      { src: "img/proyectos/enclave-pedidos-800.jpg", alt: "App de Enclave Reserva en el celular: pedidos por catálogo y particulares" },
+      { src: "img/proyectos/enclave-ventas-800.jpg", alt: "App de Enclave Reserva en el celular: resumen de ventas y cobros" }
     ]
   },
   {
-    cliente: "SICO Technologies — Sistema Integral de Coordinación Operativa",
-    tipo: "App a medida",
-    dispositivo: "mobile",
-    marcoPropio: true, /* las capturas ya traen marco de celular y fondo transparente: no se les agrega otro */
-    desafio: "Coordinar en segundos la respuesta de los bomberos ante una emergencia: quién va, a dónde y cuánto tarda.",
-    solucion: "App de despacho con interfaz para el bombero y panel para el operador: geolocalización de cada bombero en tiempo real, seguimiento de las unidades en camino, respuesta inmediata a la convocatoria, tiempo estimado de llegada, estado de la intervención y avisos segmentados por destacamento.",
-    capturas: [
-      { src: "img/proyectos/sico-bombero.webp", w: 360, h: 654, alt: "SICO: interfaz del bombero con su perfil, intervención activa y estadísticas" },
-      { src: "img/proyectos/sico-operador.webp", w: 360, h: 647, alt: "SICO: panel del operador con la intervención en curso, personal en camino, distancia y tiempo estimado de llegada" },
-      { src: "img/proyectos/sico-respuesta.webp", w: 340, h: 579, alt: "SICO: respuesta inmediata del bombero ante un aviso de emergencia" },
-      { src: "img/proyectos/sico-avisos.webp", w: 340, h: 579, alt: "SICO: formulario de nuevo aviso con mensaje, destinatario y destino" },
-      { src: "img/proyectos/sico-intervencion.webp", w: 340, h: 579, alt: "SICO: estado de la intervención en curso" }
-    ]
+    cliente: "SOS Baterías — Centro de operaciones",
+    tipo: "Sistema web",
+    dispositivo: "desktop",
+    miniatura: "img/proyectos/mini-sos-baterias.webp", /* recorte de la parte importante (760×520) para la tarjeta */
+    desafio: "Coordinar los móviles de auxilio y los turnos del día.",
+    solucion: "Panel en tiempo real con estado de cada móvil, agenda visual y alertas de atrasos.",
+    resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
+    imagen: "img/proyectos/sos-baterias-operaciones.jpg",
+    alt: "Centro de operaciones de SOS Baterías con el estado de cada móvil y los servicios del día"
+  },
+  {
+    cliente: "NEXO Roverano — CRM comercial",
+    tipo: "Sistema web",
+    dispositivo: "desktop",
+    miniatura: "img/proyectos/mini-nexo-roverano.webp", /* recorte de la parte importante (760×520) para la tarjeta */
+    desafio: "Hacer seguimiento de clientes y oportunidades de venta.",
+    solucion: "Tablero con pipeline, embudo de conversión, alertas de clientes inactivos, tickets y stock.",
+    resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
+    imagen: "img/proyectos/nexo-roverano-tablero-oscuro.jpg",
+    alt: "Tablero comercial de NEXO Roverano con leads, tasa de conversión, tickets y alertas de clientes sin comprar"
+  },
+  {
+    cliente: "Somos Roverano — Sistema de Recursos Humanos",
+    tipo: "Sistema web",
+    dispositivo: "desktop",
+    miniatura: "img/proyectos/mini-somos-roverano.webp", /* recorte de la parte importante (760×520) para la tarjeta */
+    desafio: "Gestionar recibos de sueldo, vacaciones, licencias y firma digital de los empleados.",
+    solucion: "Plataforma web con panel de administración, seguimiento de conformidad de recibos y validación de identidad.",
+    resultado: "", /* opcional: se muestra en el detalle solo si tiene texto (datos reales, sin inventar) */
+    imagen: "img/proyectos/somos-roverano-oscuro.jpg",
+    alt: "Inicio de Somos Roverano: empleados, seguimiento de recibos, vacaciones, licencias e identidad"
   }
 ];
 
@@ -313,8 +329,8 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
       info.appendChild(el("span", "tag", p.tipo || SERV[p.servicio] || p.servicio || ""));
       info.appendChild(el("h3", "", p.cliente || ""));
       const dl = el("dl");
-      [["Desafío", p.desafio], ["Solución", p.solucion || p.resultado]].forEach(r => {
-        if (!r[1]) return;
+      [["Desafío", p.desafio], ["Solución", p.solucion], ["Resultado", p.resultado]].forEach(r => {
+        if (!r[1] || !String(r[1]).trim()) return;
         const d = el("div"); d.appendChild(el("dt", "", r[0])); d.appendChild(el("dd", "", r[1])); dl.appendChild(d);
       });
       info.appendChild(dl);
@@ -361,10 +377,10 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
       const shots = (p.capturas && p.capturas.length ? p.capturas : (p.imagen ? [{ src: p.imagen, alt: p.alt }] : [])).filter(s => s && s.src);
       if (shots.length) {
         const mobile = p.dispositivo === "mobile";
-        const media = el("div", "media " + (mobile ? "is-mobile" : "is-desktop") + (mobile && p.marcoPropio ? " bare" : ""));
+        const media = el("div", "media " + (mobile ? "is-mobile" : "is-desktop") + (mobile && p.marcoPropio ? " bare" : "") + (p.miniatura ? " thumb" : ""));
         const s = shots[0];
-        const img = el("img"); img.src = s.src; img.alt = s.alt || ""; /* describe la captura; el botón de la tarjeta nombra el proyecto */
-        if (s.w && s.h) { img.width = s.w; img.height = s.h; } else if (mobile) { img.width = 800; img.height = 1739; } else { img.width = 1600; img.height = 1000; }
+        const img = el("img"); img.src = p.miniatura || s.src; img.alt = s.alt || ""; /* describe la captura; el botón de la tarjeta nombra el proyecto */
+        if (p.miniatura) { img.width = 760; img.height = 520; } else if (s.w && s.h) { img.width = s.w; img.height = s.h; } else if (mobile) { img.width = 800; img.height = 1739; } else { img.width = 1600; img.height = 1000; }
         img.loading = "lazy"; img.decoding = "async";
         media.appendChild(img);
         if (shots.length > 1) { const m = el("span", "more", shots.length + " capturas"); m.setAttribute("aria-hidden", "true"); media.appendChild(m); }
@@ -725,15 +741,6 @@ const WEB3FORMS_KEY = "f3c9fb31-5fa3-41f8-85c4-c8fa948c1529";
   }
 
 
-  /* ---------- Logo del hero: pausa las animaciones cuando no se ve (fuera de pantalla o pestaña oculta) ---------- */
-  (function () {
-    const wrap = document.querySelector(".hl-wrap"), hero = $("inicio");
-    if (!wrap || !hero) return;
-    let enPantalla = true;
-    const aplicar = () => wrap.classList.toggle("hl-paused", !enPantalla || document.hidden);
-    if ("IntersectionObserver" in window) new IntersectionObserver(es => { enPantalla = es[es.length - 1].isIntersecting; aplicar(); }).observe(hero);
-    document.addEventListener("visibilitychange", aplicar);
-  })();
 
   /* ---------- Servicios activos (ver SERVICIOS_ACTIVOS arriba) ---------- */
   document.querySelectorAll("[data-servicio]").forEach(n => { if (SERVICIOS_ACTIVOS[n.dataset.servicio] !== true) n.hidden = true; });
